@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FloraSense – Smart Plant Identification & Care System</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-50: #EAF3DE;
+    --green-100: #C0DD97;
+    --green-200: #97C459;
+    --green-400: #639922;
+    --green-600: #3B6D11;
+    --green-800: #27500A;
+    --green-900: #173404;
+    --teal-50: #E1F5EE;
+    --teal-100: #9FE1CB;
+    --teal-400: #1D9E75;
+    --teal-600: #0F6E56;
+    --teal-800: #085041;
+    --amber-400: #BA7517;
+    --amber-50: #FAEEDA;
+    --amber-100: #FAC775;
+    --blue-50: #E6F1FB;
+    --blue-400: #378ADD;
+    --blue-600: #185FA5;
+    --coral-50: #FAECE7;
+    --coral-400: #D85A30;
+    --coral-600: #993C1D;
+    --gray-50: #F1EFE8;
+    --gray-100: #D3D1C7;
+    --gray-400: #888780;
+    --gray-600: #5F5E5A;
+    --gray-900: #2C2C2A;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #faf9f6;
+    color: #1a1a18;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(250,249,246,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(99,153,34,0.15);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem; height: 64px;
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 700;
+    color: var(--green-600);
+  }
+  .nav-logo span { color: var(--teal-400); }
+  .nav-leaf {
+    width: 32px; height: 32px;
+    background: var(--green-400);
+    border-radius: 50% 8px 50% 8px;
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 14px;
+  }
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--gray-600);
+    font-size: 0.9rem; font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--green-400); }
+  .nav-cta {
+    background: var(--green-400);
+    color: white; border: none; border-radius: 8px;
+    padding: 8px 20px; font-size: 0.9rem; font-weight: 500;
+    cursor: pointer; transition: background 0.2s; font-family: 'DM Sans', sans-serif;
+  }
+  .nav-cta:hover { background: var(--green-600); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 100px 2rem 4rem;
+    position: relative;
+    background: linear-gradient(135deg, #faf9f6 0%, #edf5e0 50%, #d9efc8 100%);
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -100px; right: -100px;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(99,153,34,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-content { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--green-50); border: 1px solid var(--green-100);
+    border-radius: 999px; padding: 4px 14px;
+    font-size: 0.8rem; color: var(--green-600); font-weight: 500;
+    margin-bottom: 1.5rem;
+  }
+  .hero-badge::before { content: '●'; color: var(--green-400); font-size: 8px; }
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    line-height: 1.15;
+    color: var(--green-900);
+    margin-bottom: 1.2rem;
+  }
+  h1 em { font-style: italic; color: var(--teal-400); }
+  .hero-sub {
+    font-size: 1.05rem; line-height: 1.7;
+    color: var(--gray-600); max-width: 480px;
+    margin-bottom: 2rem;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--green-400); color: white;
+    border: none; border-radius: 10px;
+    padding: 14px 28px; font-size: 1rem; font-weight: 500;
+    cursor: pointer; transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--green-600); transform: translateY(-1px); }
+  .btn-secondary {
+    background: transparent; color: var(--green-600);
+    border: 1.5px solid var(--green-200); border-radius: 10px;
+    padding: 14px 28px; font-size: 1rem; font-weight: 500;
+    cursor: pointer; transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif; text-decoration: none; display: inline-block;
+  }
+  .btn-secondary:hover { background: var(--green-50); }
+
+  /* HERO VISUAL */
+  .hero-visual {
+    display: flex; justify-content: center; align-items: center;
+    position: relative;
+  }
+  .plant-card-demo {
+    background: white;
+    border-radius: 20px;
+    padding: 1.5rem;
+    box-shadow: 0 8px 40px rgba(59,109,17,0.15);
+    width: 320px;
+    position: relative;
+  }
+  .plant-img-placeholder {
+    width: 100%; height: 200px;
+    background: linear-gradient(135deg, var(--green-50), var(--teal-50));
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1rem;
+    font-size: 4rem;
+  }
+  .plant-card-name { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--green-900); margin-bottom: 0.3rem; }
+  .plant-card-sci { font-size: 0.8rem; color: var(--gray-400); font-style: italic; margin-bottom: 1rem; }
+  .plant-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 1rem; }
+  .tag {
+    padding: 3px 10px; border-radius: 999px;
+    font-size: 0.75rem; font-weight: 500;
+  }
+  .tag-green { background: var(--green-50); color: var(--green-600); }
+  .tag-teal { background: var(--teal-50); color: var(--teal-600); }
+  .tag-amber { background: var(--amber-50); color: var(--amber-400); }
+  .plant-stats { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .stat-mini {
+    background: var(--gray-50); border-radius: 8px;
+    padding: 8px; text-align: center;
+  }
+  .stat-mini-icon { font-size: 1rem; }
+  .stat-mini-label { font-size: 0.65rem; color: var(--gray-400); display: block; }
+  .stat-mini-val { font-size: 0.8rem; font-weight: 600; color: var(--gray-900); }
+
+  .floating-badge {
+    position: absolute; background: white;
+    border-radius: 12px; padding: 8px 14px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    font-size: 0.8rem; font-weight: 500;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .fb-tl { top: -16px; left: -40px; color: var(--teal-600); }
+  .fb-br { bottom: -16px; right: -30px; color: var(--amber-400); }
+  .fb-icon { font-size: 1rem; }
+
+  /* SECTIONS COMMON */
+  section { padding: 5rem 2rem; }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.8rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.12em; color: var(--green-400);
+    margin-bottom: 0.8rem;
+  }
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    color: var(--green-900); line-height: 1.2; margin-bottom: 1rem;
+  }
+  .section-desc {
+    font-size: 1rem; color: var(--gray-600); line-height: 1.7;
+    max-width: 560px; margin-bottom: 3rem;
+  }
+
+  /* IDENTIFY SECTION */
+  .identify-section { background: white; }
+  .identify-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .upload-area {
+    border: 2px dashed var(--green-200);
+    border-radius: 16px; padding: 2.5rem;
+    text-align: center; background: var(--green-50);
+    cursor: pointer; transition: all 0.2s;
+    position: relative;
+  }
+  .upload-area:hover { border-color: var(--green-400); background: white; }
+  .upload-icon { font-size: 2.5rem; margin-bottom: 0.8rem; display: block; }
+  .upload-text { font-size: 1rem; color: var(--green-600); font-weight: 500; margin-bottom: 0.4rem; }
+  .upload-sub { font-size: 0.85rem; color: var(--gray-400); }
+  .upload-or { margin: 1.2rem 0; font-size: 0.85rem; color: var(--gray-400); }
+  .input-field {
+    width: 100%; padding: 12px 16px;
+    border: 1.5px solid var(--gray-100); border-radius: 10px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.95rem;
+    color: var(--gray-900); background: white;
+    outline: none; transition: border-color 0.2s;
+    margin-bottom: 0.8rem;
+  }
+  .input-field:focus { border-color: var(--green-400); }
+  .identify-btn {
+    width: 100%; background: var(--green-400); color: white;
+    border: none; border-radius: 10px; padding: 14px;
+    font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 500;
+    cursor: pointer; transition: background 0.2s; margin-top: 0.5rem;
+  }
+  .identify-btn:hover { background: var(--green-600); }
+  #identifyResult { display: none; }
+  .result-card {
+    background: white; border: 1.5px solid var(--green-100);
+    border-radius: 16px; padding: 1.5rem; margin-top: 1.5rem;
+  }
+  .result-header { display: flex; align-items: center; gap: 12px; margin-bottom: 1rem; }
+  .result-icon { font-size: 2rem; }
+  .result-name { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--green-900); }
+  .result-sci { font-size: 0.82rem; color: var(--gray-400); font-style: italic; }
+  .result-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 1rem; }
+  .result-item { background: var(--gray-50); border-radius: 10px; padding: 10px 14px; }
+  .result-item-label { font-size: 0.72rem; color: var(--gray-400); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 2px; }
+  .result-item-val { font-size: 0.9rem; font-weight: 500; color: var(--gray-900); }
+
+  /* AI demo results */
+  .demo-results-panel {
+    background: var(--green-50); border-radius: 16px; padding: 1.5rem;
+  }
+  .demo-result-item {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 0; border-bottom: 1px solid var(--green-100);
+  }
+  .demo-result-item:last-child { border-bottom: none; }
+  .dr-left { display: flex; align-items: center; gap: 10px; }
+  .dr-icon { font-size: 1.3rem; }
+  .dr-name { font-size: 0.9rem; font-weight: 500; color: var(--green-900); }
+  .dr-sci { font-size: 0.75rem; color: var(--gray-400); }
+  .dr-conf {
+    font-size: 0.8rem; font-weight: 600;
+    padding: 3px 10px; border-radius: 999px;
+    background: var(--green-100); color: var(--green-800);
+  }
+
+  /* FEATURES */
+  .features-section { background: var(--gray-50); }
+  .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+  .feature-card {
+    background: white; border-radius: 16px;
+    padding: 1.8rem; border: 1px solid rgba(0,0,0,0.06);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .feature-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(59,109,17,0.1); }
+  .feature-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; margin-bottom: 1.2rem;
+  }
+  .fi-green { background: var(--green-50); }
+  .fi-teal { background: var(--teal-50); }
+  .fi-amber { background: var(--amber-50); }
+  .fi-blue { background: var(--blue-50); }
+  .fi-coral { background: var(--coral-50); }
+  .feature-title { font-size: 1.05rem; font-weight: 600; color: var(--green-900); margin-bottom: 0.5rem; }
+  .feature-desc { font-size: 0.9rem; color: var(--gray-600); line-height: 1.6; }
+
+  /* CARE DASHBOARD */
+  .care-section { background: white; }
+  .care-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .care-plant-selector { display: flex; gap: 10px; margin-bottom: 1.5rem; flex-wrap: wrap; }
+  .plant-chip {
+    padding: 8px 16px; border-radius: 999px; border: 1.5px solid var(--green-200);
+    background: white; color: var(--green-600); font-size: 0.85rem; font-weight: 500;
+    cursor: pointer; transition: all 0.2s; font-family: 'DM Sans', sans-serif;
+  }
+  .plant-chip.active, .plant-chip:hover { background: var(--green-400); color: white; border-color: var(--green-400); }
+  .care-details { background: white; border: 1.5px solid var(--green-100); border-radius: 16px; padding: 1.5rem; }
+  .care-plant-header { display: flex; gap: 14px; align-items: center; margin-bottom: 1.2rem; }
+  .care-plant-icon { font-size: 2.5rem; }
+  .care-plant-name { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--green-900); }
+  .care-plant-type { font-size: 0.8rem; color: var(--gray-400); }
+  .care-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 1.2rem; }
+  .care-metric { background: var(--gray-50); border-radius: 10px; padding: 12px; }
+  .cm-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--gray-400); margin-bottom: 4px; }
+  .cm-val { font-size: 1.1rem; font-weight: 600; color: var(--green-800); }
+  .cm-sub { font-size: 0.72rem; color: var(--gray-400); }
+  .progress-bar { height: 6px; background: var(--gray-100); border-radius: 999px; overflow: hidden; margin-top: 6px; }
+  .progress-fill { height: 100%; border-radius: 999px; }
+  .pf-green { background: var(--green-400); }
+  .pf-teal { background: var(--teal-400); }
+  .pf-amber { background: var(--amber-400); }
+
+  /* REMINDERS */
+  .reminders-panel { background: var(--green-50); border-radius: 16px; padding: 1.5rem; }
+  .reminder-title { font-size: 0.9rem; font-weight: 600; color: var(--green-800); margin-bottom: 1rem; }
+  .reminder-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px; background: white; border-radius: 10px;
+    margin-bottom: 8px; cursor: pointer; transition: transform 0.15s;
+  }
+  .reminder-item:hover { transform: translateX(4px); }
+  .ri-icon { font-size: 1.1rem; }
+  .ri-text { flex: 1; }
+  .ri-name { font-size: 0.9rem; font-weight: 500; color: var(--green-900); }
+  .ri-time { font-size: 0.75rem; color: var(--gray-400); }
+  .ri-status {
+    padding: 2px 8px; border-radius: 999px;
+    font-size: 0.72rem; font-weight: 500;
+  }
+  .rs-due { background: var(--amber-50); color: var(--amber-400); }
+  .rs-ok { background: var(--green-50); color: var(--green-400); }
+  .rs-overdue { background: var(--coral-50); color: var(--coral-400); }
+
+  .add-reminder-form { display: flex; gap: 8px; margin-top: 1rem; }
+  .mini-input {
+    flex: 1; padding: 8px 12px;
+    border: 1.5px solid var(--green-100); border-radius: 8px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.85rem;
+    outline: none;
+  }
+  .mini-input:focus { border-color: var(--green-400); }
+  .mini-btn {
+    background: var(--green-400); color: white;
+    border: none; border-radius: 8px; padding: 8px 16px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.85rem;
+    cursor: pointer;
+  }
+
+  /* WEATHER */
+  .weather-section { background: var(--gray-50); }
+  .weather-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .weather-card {
+    background: white; border-radius: 20px;
+    padding: 2rem; border: 1px solid rgba(0,0,0,0.06);
+  }
+  .weather-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+  .weather-loc { font-size: 0.85rem; color: var(--gray-400); }
+  .weather-temp { font-size: 3rem; font-weight: 300; color: var(--green-900); }
+  .weather-cond { font-size: 1rem; color: var(--gray-400); }
+  .weather-icon { font-size: 2.5rem; }
+  .weather-tips { margin-top: 1.5rem; }
+  .wtip {
+    display: flex; gap: 10px; align-items: flex-start;
+    padding: 10px 0; border-bottom: 1px solid var(--gray-50);
+  }
+  .wtip:last-child { border-bottom: none; }
+  .wtip-icon { font-size: 1rem; flex-shrink: 0; margin-top: 2px; }
+  .wtip-text { font-size: 0.88rem; color: var(--gray-600); line-height: 1.5; }
+  .wtip-text strong { color: var(--green-800); font-weight: 500; }
+
+  /* DISEASE DETECTION */
+  .disease-section { background: white; }
+  .disease-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .disease-upload {
+    border: 2px dashed var(--coral-400);
+    border-radius: 16px; padding: 2rem;
+    text-align: center; background: var(--coral-50);
+    cursor: pointer;
+  }
+  .disease-upload span { font-size: 2rem; display: block; margin-bottom: 0.5rem; }
+  .disease-upload p { font-size: 0.9rem; color: var(--coral-600); }
+  .disease-result { background: var(--gray-50); border-radius: 16px; padding: 1.5rem; }
+  .dr-header { display: flex; gap: 10px; align-items: center; margin-bottom: 1rem; }
+  .dr-title { font-size: 1rem; font-weight: 600; color: var(--gray-900); }
+  .dr-severity {
+    padding: 3px 10px; border-radius: 999px;
+    font-size: 0.75rem; font-weight: 500;
+  }
+  .sev-low { background: var(--green-50); color: var(--green-600); }
+  .sev-med { background: var(--amber-50); color: var(--amber-400); }
+  .sev-high { background: var(--coral-50); color: var(--coral-600); }
+  .remedy-list { list-style: none; }
+  .remedy-list li {
+    display: flex; gap: 8px; align-items: flex-start;
+    padding: 6px 0; font-size: 0.88rem; color: var(--gray-600);
+  }
+  .remedy-list li::before { content: '→'; color: var(--green-400); font-weight: 600; flex-shrink: 0; }
+
+  /* HISTORY */
+  .history-section { background: var(--green-900); color: white; }
+  .history-section h2 { color: white; }
+  .history-section .section-desc { color: rgba(255,255,255,0.6); }
+  .history-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; }
+  .history-card {
+    background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 16px; padding: 1.2rem; cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .history-card:hover { background: rgba(255,255,255,0.12); transform: translateY(-3px); }
+  .hc-icon { font-size: 2rem; margin-bottom: 0.6rem; display: block; }
+  .hc-name { font-size: 0.95rem; font-weight: 500; margin-bottom: 0.2rem; }
+  .hc-date { font-size: 0.75rem; color: rgba(255,255,255,0.4); margin-bottom: 0.8rem; }
+  .hc-bar-wrap { background: rgba(255,255,255,0.1); border-radius: 999px; height: 4px; margin-bottom: 4px; }
+  .hc-bar { height: 4px; border-radius: 999px; background: var(--green-200); }
+  .hc-bar-label { font-size: 0.7rem; color: rgba(255,255,255,0.5); display: flex; justify-content: space-between; }
+
+  /* CHATBOT */
+  .chatbot-section { background: white; }
+  .chat-wrapper {
+    max-width: 720px; margin: 0 auto;
+    background: var(--gray-50); border-radius: 20px; overflow: hidden;
+    border: 1px solid rgba(0,0,0,0.08);
+  }
+  .chat-header {
+    background: var(--green-600); color: white;
+    padding: 1rem 1.5rem; display: flex; align-items: center; gap: 10px;
+  }
+  .chat-avatar { width: 36px; height: 36px; background: var(--green-400); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+  .chat-header-name { font-weight: 500; }
+  .chat-header-status { font-size: 0.75rem; opacity: 0.7; }
+  .chat-status-dot { width: 8px; height: 8px; background: var(--green-200); border-radius: 50%; display: inline-block; margin-right: 4px; }
+  .chat-body { padding: 1.5rem; height: 360px; overflow-y: auto; display: flex; flex-direction: column; gap: 1rem; }
+  .chat-msg { display: flex; gap: 10px; align-items: flex-end; }
+  .chat-msg.bot { align-self: flex-start; max-width: 75%; }
+  .chat-msg.user { align-self: flex-end; flex-direction: row-reverse; max-width: 75%; }
+  .chat-bubble {
+    padding: 10px 14px; border-radius: 16px; font-size: 0.9rem; line-height: 1.5;
+  }
+  .bot .chat-bubble { background: white; color: var(--gray-900); border-radius: 4px 16px 16px 16px; border: 1px solid rgba(0,0,0,0.07); }
+  .user .chat-bubble { background: var(--green-400); color: white; border-radius: 16px 4px 16px 16px; }
+  .chat-input-row {
+    padding: 1rem 1.5rem; background: white;
+    border-top: 1px solid rgba(0,0,0,0.07);
+    display: flex; gap: 10px; align-items: center;
+  }
+  .chat-input {
+    flex: 1; padding: 10px 16px;
+    border: 1.5px solid var(--gray-100); border-radius: 999px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+    outline: none; background: var(--gray-50);
+  }
+  .chat-input:focus { border-color: var(--green-400); }
+  .chat-send {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: var(--green-400); border: none; color: white;
+    cursor: pointer; font-size: 1rem; display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+  }
+  .chat-send:hover { background: var(--green-600); }
+  .quick-replies { display: flex; gap: 8px; flex-wrap: wrap; padding: 0 1.5rem 0.8rem; }
+  .qr-btn {
+    padding: 5px 12px; border-radius: 999px;
+    border: 1.5px solid var(--green-200); background: white;
+    font-size: 0.78rem; color: var(--green-600); font-weight: 500;
+    cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.15s;
+  }
+  .qr-btn:hover { background: var(--green-50); }
+
+  /* MULTILANG */
+  .lang-section { background: var(--green-50); text-align: center; }
+  .lang-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 2rem; }
+  .lang-chip {
+    padding: 10px 20px; background: white; border-radius: 999px;
+    border: 1.5px solid var(--green-100); font-size: 0.9rem;
+    color: var(--green-800); font-weight: 500; cursor: pointer;
+    transition: all 0.2s;
+  }
+  .lang-chip:hover, .lang-chip.active { background: var(--green-400); color: white; border-color: var(--green-400); }
+
+  /* FOOTER */
+  footer {
+    background: var(--green-900); color: rgba(255,255,255,0.6);
+    padding: 3rem 2rem;
+    text-align: center;
+  }
+  .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: white; margin-bottom: 0.5rem; }
+  .footer-logo span { color: var(--teal-400); }
+  .footer-refs { margin-top: 1.5rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
+  .footer-ref { font-size: 0.8rem; color: rgba(255,255,255,0.4); }
+  .footer-bottom { margin-top: 2rem; font-size: 0.78rem; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 1.5rem; }
+
+  /* STATS BAR */
+  .stats-bar {
+    background: var(--green-400); color: white;
+    padding: 1.5rem 2rem;
+  }
+  .stats-bar-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-around; align-items: center; flex-wrap: wrap; gap: 1rem; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; }
+  .stat-lbl { font-size: 0.8rem; opacity: 0.8; margin-top: 2px; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-content { animation: fadeUp 0.7s ease both; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .hero-content, .identify-grid, .care-grid, .weather-grid, .disease-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .hero-visual { display: none; }
+    h1 { font-size: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-leaf">🌿</div>
+    Flora<span>Sense</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#identify">Identify</a></li>
+    <li><a href="#care">Care Guide</a></li>
+    <li><a href="#disease">Disease Check</a></li>
+    <li><a href="#history">My Plants</a></li>
+    <li><a href="#chat">Assistant</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('identify').scrollIntoView({behavior:'smooth'})">Get Started</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div>
+      <div class="hero-badge">AI-Powered Plant Intelligence</div>
+      <h1>Identify any plant,<br><em>care for it perfectly.</em></h1>
+      <p class="hero-sub">FloraSense uses AI to identify plants from images, provide personalized care instructions, track growth history, and give real-time weather-based suggestions — all in one place.</p>
+      <div class="hero-actions">
+        <a href="#identify" class="btn-primary">Identify a Plant</a>
+        <a href="#care" class="btn-secondary">Explore Care Guide</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div style="position:relative;">
+        <div class="plant-card-demo">
+          <div class="plant-img-placeholder">🌺</div>
+          <div class="plant-card-name">Hibiscus rosa-sinensis</div>
+          <div class="plant-card-sci">Chinese Hibiscus · Tropical Shrub</div>
+          <div class="plant-tags">
+            <span class="tag tag-green">Full Sun</span>
+            <span class="tag tag-teal">Moist Soil</span>
+            <span class="tag tag-amber">Warm Climate</span>
+          </div>
+          <div class="plant-stats">
+            <div class="stat-mini">
+              <div class="stat-mini-icon">💧</div>
+              <span class="stat-mini-label">Water</span>
+              <div class="stat-mini-val">2x Week</div>
+            </div>
+            <div class="stat-mini">
+              <div class="stat-mini-icon">☀️</div>
+              <span class="stat-mini-label">Light</span>
+              <div class="stat-mini-val">6-8 hrs</div>
+            </div>
+            <div class="stat-mini">
+              <div class="stat-mini-icon">🌡️</div>
+              <span class="stat-mini-label">Temp</span>
+              <div class="stat-mini-val">20-35°C</div>
+            </div>
+          </div>
+        </div>
+        <div class="floating-badge fb-tl">
+          <span class="fb-icon">✅</span> 97% Match Confidence
+        </div>
+        <div class="floating-badge fb-br">
+          <span class="fb-icon">⏰</span> Water reminder set
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stats-bar-inner">
+    <div>
+      <div class="stat-num">10,000+</div>
+      <div class="stat-lbl">Plant Species Identified</div>
+    </div>
+    <div>
+      <div class="stat-num">50,000+</div>
+      <div class="stat-lbl">Care Instructions</div>
+    </div>
+    <div>
+      <div class="stat-num">10+</div>
+      <div class="stat-lbl">Languages Supported</div>
+    </div>
+    <div>
+      <div class="stat-num">Real-time</div>
+      <div class="stat-lbl">Weather Integration</div>
+    </div>
+  </div>
+</div>
+
+<!-- IDENTIFY SECTION -->
+<section class="identify-section" id="identify">
+  <div class="section-inner">
+    <div class="identify-grid">
+      <div>
+        <div class="section-label">Plant Identification</div>
+        <h2>Upload or describe<br>any plant</h2>
+        <p class="section-desc">Upload a photo of any plant or type its details. Our AI, powered by the PlantNet API, will identify it and give you all the information you need.</p>
+        <div class="upload-area" onclick="triggerDemo()">
+          <span class="upload-icon">📷</span>
+          <div class="upload-text">Click to upload a plant photo</div>
+          <div class="upload-sub">Supports JPG, PNG, WEBP · Max 10MB</div>
+        </div>
+        <div class="upload-or">— or describe the plant —</div>
+        <input class="input-field" id="plantInput" type="text" placeholder="e.g. 'green succulent with thick leaves'" />
+        <input class="input-field" type="text" placeholder="Location / Region (optional)" />
+        <button class="identify-btn" onclick="identifyPlant()">🔍 Identify Plant</button>
+        <div id="identifyResult">
+          <div class="result-card">
+            <div class="result-header">
+              <div class="result-icon">🌵</div>
+              <div>
+                <div class="result-name">Aloe Vera</div>
+                <div class="result-sci">Aloe barbadensis miller · Succulent</div>
+              </div>
+              <div style="margin-left:auto;background:var(--green-50);color:var(--green-600);padding:4px 12px;border-radius:999px;font-size:0.8rem;font-weight:600;">94% Match</div>
+            </div>
+            <div class="result-grid">
+              <div class="result-item">
+                <div class="result-item-label">Watering</div>
+                <div class="result-item-val">Every 2-3 weeks</div>
+              </div>
+              <div class="result-item">
+                <div class="result-item-label">Sunlight</div>
+                <div class="result-item-val">Bright indirect</div>
+              </div>
+              <div class="result-item">
+                <div class="result-item-label">Soil Type</div>
+                <div class="result-item-val">Sandy / Well-drained</div>
+              </div>
+              <div class="result-item">
+                <div class="result-item-label">Temperature</div>
+                <div class="result-item-val">13°C – 27°C</div>
+              </div>
+              <div class="result-item">
+                <div class="result-item-label">Humidity</div>
+                <div class="result-item-val">Low (30-40%)</div>
+              </div>
+              <div class="result-item">
+                <div class="result-item-label">Toxicity</div>
+                <div class="result-item-val" style="color:var(--amber-400);">Mildly toxic</div>
+              </div>
+            </div>
+            <div style="margin-top:1rem;padding-top:1rem;border-top:1px solid var(--gray-100);">
+              <div style="font-size:0.8rem;color:var(--gray-400);margin-bottom:6px;">Care Summary</div>
+              <div style="font-size:0.88rem;color:var(--gray-600);line-height:1.6;">Aloe Vera is a low-maintenance succulent. Water sparingly and allow soil to dry completely between waterings. Place in a sunny windowsill. Excellent for beginners. Known for its medicinal gel used on skin burns.</div>
+            </div>
+            <div style="margin-top:1rem;display:flex;gap:8px;">
+              <button class="btn-primary" style="font-size:0.85rem;padding:10px 18px;" onclick="addToMyPlants()">+ Add to My Plants</button>
+              <button class="btn-secondary" style="font-size:0.85rem;padding:10px 18px;">Set Reminder</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="section-label" style="margin-top:0.5rem;">Sample Identifications</div>
+        <div style="font-size:0.9rem;color:var(--gray-400);margin-bottom:1.2rem;">Recent AI-powered identifications from our users</div>
+        <div class="demo-results-panel">
+          <div class="demo-result-item">
+            <div class="dr-left">
+              <div class="dr-icon">🌹</div>
+              <div>
+                <div class="dr-name">Rose</div>
+                <div class="dr-sci">Rosa × hybrida</div>
+              </div>
+            </div>
+            <span class="dr-conf">98%</span>
+          </div>
+          <div class="demo-result-item">
+            <div class="dr-left">
+              <div class="dr-icon">🌿</div>
+              <div>
+                <div class="dr-name">Tulsi / Holy Basil</div>
+                <div class="dr-sci">Ocimum tenuiflorum</div>
+              </div>
+            </div>
+            <span class="dr-conf">96%</span>
+          </div>
+          <div class="demo-result-item">
+            <div class="dr-left">
+              <div class="dr-icon">🎋</div>
+              <div>
+                <div class="dr-name">Lucky Bamboo</div>
+                <div class="dr-sci">Dracaena sanderiana</div>
+              </div>
+            </div>
+            <span class="dr-conf">91%</span>
+          </div>
+          <div class="demo-result-item">
+            <div class="dr-left">
+              <div class="dr-icon">🌴</div>
+              <div>
+                <div class="dr-name">Areca Palm</div>
+                <div class="dr-sci">Dypsis lutescens</div>
+              </div>
+            </div>
+            <span class="dr-conf">89%</span>
+          </div>
+          <div class="demo-result-item">
+            <div class="dr-left">
+              <div class="dr-icon">🌻</div>
+              <div>
+                <div class="dr-name">Sunflower</div>
+                <div class="dr-sci">Helianthus annuus</div>
+              </div>
+            </div>
+            <span class="dr-conf">99%</span>
+          </div>
+        </div>
+        <div style="margin-top:1.5rem;padding:1rem;background:var(--blue-50);border-radius:12px;font-size:0.85rem;color:var(--blue-600);">
+          <strong>Powered by PlantNet API</strong><br>
+          Identifies over 10,000 species with high accuracy using deep learning image recognition.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES SECTION -->
+<section class="features-section" id="features">
+  <div class="section-inner">
+    <div class="section-label">What FloraSense Offers</div>
+    <h2>Everything your plants need,<br>in one place</h2>
+    <p class="section-desc">A complete smart system that covers all aspects of plant identification, care, and maintenance.</p>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon fi-green">🔍</div>
+        <div class="feature-title">AI Plant Identification</div>
+        <div class="feature-desc">Upload any image to instantly identify plant species with scientific and common names, via PlantNet integration.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon fi-teal">📋</div>
+        <div class="feature-title">Personalized Care Instructions</div>
+        <div class="feature-desc">Get tailored watering schedules, soil types, temperature ranges, and sunlight requirements specific to each plant.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon fi-amber">⏰</div>
+        <div class="feature-title">Smart Reminders</div>
+        <div class="feature-desc">Set automated reminders for watering, fertilizing, repotting, and other plant maintenance activities.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon fi-blue">🌦️</div>
+        <div class="feature-title">Weather-Based Suggestions</div>
+        <div class="feature-desc">Real-time OpenWeather API integration provides care adjustments based on current temperature, humidity, and forecast.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon fi-coral">🦠</div>
+        <div class="feature-title">Disease Detection</div>
+        <div class="feature-desc">Detect common plant diseases from leaf images and receive detailed remedies and treatment recommendations.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon fi-green">📊</div>
+        <div class="feature-title">Growth History Tracking</div>
+        <div class="feature-desc">Store and track your plant collection over time with photos, notes, and progress measurements.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon fi-teal">🌐</div>
+        <div class="feature-title">Multi-Language Support</div>
+        <div class="feature-desc">Available in 10+ languages including Hindi, Kannada, Tamil, Telugu, and more for wider accessibility.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon fi-amber">🤖</div>
+        <div class="feature-title">Chatbot Assistant</div>
+        <div class="feature-desc">Ask any gardening question and get instant, helpful answers from our built-in AI plant care assistant.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CARE DASHBOARD -->
+<section class="care-section" id="care">
+  <div class="section-inner">
+    <div class="care-grid">
+      <div>
+        <div class="section-label">Personalized Care Guide</div>
+        <h2>Tailored care for<br>every plant</h2>
+        <p class="section-desc">Select any plant from your collection to see detailed care metrics and upcoming reminders. All care data is stored safely in Firebase.</p>
+        <div class="care-plant-selector">
+          <button class="plant-chip active" onclick="selectPlant(this, 'aloe')">🌵 Aloe Vera</button>
+          <button class="plant-chip" onclick="selectPlant(this, 'tulsi')">🌿 Tulsi</button>
+          <button class="plant-chip" onclick="selectPlant(this, 'rose')">🌹 Rose</button>
+          <button class="plant-chip" onclick="selectPlant(this, 'bamboo')">🎋 Bamboo</button>
+        </div>
+        <div class="care-details" id="careDetails">
+          <div class="care-plant-header">
+            <div class="care-plant-icon" id="cpIcon">🌵</div>
+            <div>
+              <div class="care-plant-name" id="cpName">Aloe Vera</div>
+              <div class="care-plant-type" id="cpType">Succulent · Added 3 weeks ago</div>
+            </div>
+          </div>
+          <div class="care-metrics">
+            <div class="care-metric">
+              <div class="cm-label">💧 Watering</div>
+              <div class="cm-val" id="cmWater">Low</div>
+              <div class="cm-sub" id="cmWaterSub">Every 2-3 weeks</div>
+              <div class="progress-bar"><div class="progress-fill pf-teal" style="width:25%"></div></div>
+            </div>
+            <div class="care-metric">
+              <div class="cm-label">☀️ Sunlight</div>
+              <div class="cm-val" id="cmSun">Bright</div>
+              <div class="cm-sub" id="cmSunSub">Indirect, 4-6 hrs</div>
+              <div class="progress-bar"><div class="progress-fill pf-amber" style="width:70%"></div></div>
+            </div>
+            <div class="care-metric">
+              <div class="cm-label">🌡️ Temperature</div>
+              <div class="cm-val" id="cmTemp">13–27°C</div>
+              <div class="cm-sub">Warm, avoid frost</div>
+              <div class="progress-bar"><div class="progress-fill pf-green" style="width:55%"></div></div>
+            </div>
+            <div class="care-metric">
+              <div class="cm-label">🪨 Soil</div>
+              <div class="cm-val" id="cmSoil">Sandy</div>
+              <div class="cm-sub">Well-drained mix</div>
+              <div class="progress-bar"><div class="progress-fill pf-green" style="width:40%"></div></div>
+            </div>
+          </div>
+          <div style="padding:1rem;background:var(--green-50);border-radius:10px;font-size:0.88rem;color:var(--green-800);line-height:1.6;" id="cpTip">
+            💡 <strong>Care Tip:</strong> Allow the soil to dry completely between waterings. Overwatering is the most common mistake with succulents.
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="section-label" style="margin-top:0.5rem;">Reminder System</div>
+        <div style="font-size:0.9rem;color:var(--gray-400);margin-bottom:1.2rem;">Track and manage your plant care schedule</div>
+        <div class="reminders-panel">
+          <div class="reminder-title">📅 Upcoming Tasks</div>
+          <div id="reminderList">
+            <div class="reminder-item">
+              <span class="ri-icon">💧</span>
+              <div class="ri-text">
+                <div class="ri-name">Water Aloe Vera</div>
+                <div class="ri-time">Today · 7:00 AM</div>
+              </div>
+              <span class="ri-status rs-due">Due Today</span>
+            </div>
+            <div class="reminder-item">
+              <span class="ri-icon">🌿</span>
+              <div class="ri-text">
+                <div class="ri-name">Fertilize Tulsi</div>
+                <div class="ri-time">Tomorrow · 9:00 AM</div>
+              </div>
+              <span class="ri-status rs-ok">Upcoming</span>
+            </div>
+            <div class="reminder-item">
+              <span class="ri-icon">🪴</span>
+              <div class="ri-text">
+                <div class="ri-name">Repot Rose</div>
+                <div class="ri-time">3 days ago</div>
+              </div>
+              <span class="ri-status rs-overdue">Overdue</span>
+            </div>
+            <div class="reminder-item">
+              <span class="ri-icon">✂️</span>
+              <div class="ri-text">
+                <div class="ri-name">Prune Bamboo</div>
+                <div class="ri-time">Next week</div>
+              </div>
+              <span class="ri-status rs-ok">Scheduled</span>
+            </div>
+          </div>
+          <div class="add-reminder-form">
+            <input class="mini-input" id="newReminder" type="text" placeholder="Add new reminder..." />
+            <button class="mini-btn" onclick="addReminder()">+ Add</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WEATHER SECTION -->
+<section class="weather-section" id="weather">
+  <div class="section-inner">
+    <div class="weather-grid">
+      <div>
+        <div class="section-label">Weather Integration</div>
+        <h2>Care advice based on<br>today's weather</h2>
+        <p class="section-desc">FloraSense uses the OpenWeather API to fetch real-time local conditions and automatically adjusts your care recommendations to match the environment.</p>
+        <div style="padding:1.2rem;background:var(--green-50);border-radius:12px;border-left:4px solid var(--green-400);">
+          <div style="font-size:0.85rem;font-weight:500;color:var(--green-800);margin-bottom:0.4rem;">How it works</div>
+          <div style="font-size:0.85rem;color:var(--green-600);line-height:1.6;">Enter your city → FloraSense fetches temperature, humidity, rainfall, and UV index → Adjusts watering, sunlight, and fertilizing schedules accordingly.</div>
+        </div>
+        <div style="margin-top:1.2rem;display:flex;gap:8px;">
+          <input class="input-field" id="cityInput" type="text" placeholder="Enter your city (e.g. Bangalore)" style="margin-bottom:0;" />
+          <button class="btn-primary" style="padding:12px 20px;white-space:nowrap;" onclick="loadWeather()">Get Tips</button>
+        </div>
+      </div>
+      <div>
+        <div class="weather-card" id="weatherCard">
+          <div class="weather-header">
+            <div>
+              <div class="weather-loc" id="wCity">Bangalore, IN</div>
+              <div class="weather-temp" id="wTemp">28°C</div>
+              <div class="weather-cond" id="wCond">Partly Cloudy · Humidity 72%</div>
+            </div>
+            <div class="weather-icon" id="wIcon">⛅</div>
+          </div>
+          <div class="weather-tips" id="weatherTips">
+            <div class="wtip">
+              <span class="wtip-icon">💧</span>
+              <div class="wtip-text"><strong>Reduce watering today.</strong> Humidity is high at 72% — your tropical plants like Tulsi won't need extra water.</div>
+            </div>
+            <div class="wtip">
+              <span class="wtip-icon">☀️</span>
+              <div class="wtip-text"><strong>Good day for sun-loving plants.</strong> Move your Rose and Hibiscus outdoors for 4–5 hours this morning.</div>
+            </div>
+            <div class="wtip">
+              <span class="wtip-icon">🌡️</span>
+              <div class="wtip-text"><strong>Temperature is ideal.</strong> 28°C is perfect for most tropical and subtropical species in your collection.</div>
+            </div>
+            <div class="wtip">
+              <span class="wtip-icon">🌧️</span>
+              <div class="wtip-text"><strong>Light rain expected tonight.</strong> Skip evening watering for outdoor plants — natural rainfall will suffice.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DISEASE DETECTION -->
+<section class="disease-section" id="disease">
+  <div class="section-inner">
+    <div class="section-label">Disease Detection</div>
+    <h2>Detect & treat plant diseases<br>before it's too late</h2>
+    <p class="section-desc">Upload a photo of a diseased leaf and our system will analyze it, identify the disease, and suggest remedies to restore your plant's health.</p>
+    <div class="disease-grid">
+      <div>
+        <div class="disease-upload" onclick="runDiseaseDetect()">
+          <span>🍂</span>
+          <p><strong>Upload a leaf photo</strong><br>for disease analysis</p>
+          <div style="margin-top:1rem;padding:8px 20px;background:var(--coral-400);color:white;border-radius:8px;display:inline-block;font-size:0.88rem;cursor:pointer;">Analyze Now</div>
+        </div>
+        <div style="margin-top:1.5rem;background:var(--amber-50);border-radius:12px;padding:1.2rem;">
+          <div style="font-size:0.85rem;font-weight:600;color:var(--amber-400);margin-bottom:0.5rem;">Common Detectable Diseases</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <span class="tag tag-green">Leaf Blight</span>
+            <span class="tag tag-amber">Powdery Mildew</span>
+            <span class="tag tag-teal">Root Rot</span>
+            <span style="background:var(--coral-50);color:var(--coral-600);" class="tag">Rust Disease</span>
+            <span class="tag tag-green">Mosaic Virus</span>
+            <span class="tag tag-amber">Bacterial Wilt</span>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="disease-result" id="diseaseResult">
+          <div class="dr-header">
+            <div class="dr-title">Powdery Mildew Detected</div>
+            <span class="dr-severity sev-med">Moderate</span>
+          </div>
+          <div style="font-size:0.85rem;color:var(--gray-600);margin-bottom:1rem;line-height:1.6;">A fungal disease causing white powdery spots on leaves. Common in humid conditions with poor air circulation. Affects many plant species including roses, cucumbers, and squash.</div>
+          <div style="font-size:0.85rem;font-weight:600;color:var(--gray-800);margin-bottom:0.6rem;">Recommended Remedies:</div>
+          <ul class="remedy-list">
+            <li>Remove and discard affected leaves immediately</li>
+            <li>Spray diluted neem oil solution (2%) every 7 days</li>
+            <li>Apply baking soda + water mixture to leaves</li>
+            <li>Improve air circulation around the plant</li>
+            <li>Avoid overhead watering — water at the base only</li>
+            <li>Use sulfur-based fungicide if infection is severe</li>
+          </ul>
+          <div style="margin-top:1rem;display:flex;gap:8px;">
+            <span class="tag tag-green">95% Confidence</span>
+            <span class="tag" style="background:var(--blue-50);color:var(--blue-600);">Recovery: 7-14 days</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HISTORY / MY PLANTS -->
+<section class="history-section" id="history">
+  <div class="section-inner">
+    <div class="section-label" style="color:var(--green-200);">Plant Growth History</div>
+    <h2>Track your plant<br>collection</h2>
+    <p class="section-desc">Store your plant data, upload progress photos, and watch your garden grow over time. Powered by Firebase database.</p>
+    <div class="history-grid" id="historyGrid">
+      <div class="history-card">
+        <span class="hc-icon">🌵</span>
+        <div class="hc-name">Aloe Vera</div>
+        <div class="hc-date">Added 21 Apr 2025 · 3 weeks growth</div>
+        <div class="hc-bar-wrap"><div class="hc-bar" style="width:70%"></div></div>
+        <div class="hc-bar-label"><span>Health</span><span>70%</span></div>
+      </div>
+      <div class="history-card">
+        <span class="hc-icon">🌿</span>
+        <div class="hc-name">Tulsi (Holy Basil)</div>
+        <div class="hc-date">Added 1 Mar 2025 · 7 weeks growth</div>
+        <div class="hc-bar-wrap"><div class="hc-bar" style="width:90%"></div></div>
+        <div class="hc-bar-label"><span>Health</span><span>90%</span></div>
+      </div>
+      <div class="history-card">
+        <span class="hc-icon">🌹</span>
+        <div class="hc-name">Red Rose</div>
+        <div class="hc-date">Added 15 Feb 2025 · 9 weeks growth</div>
+        <div class="hc-bar-wrap"><div class="hc-bar" style="width:55%"></div></div>
+        <div class="hc-bar-label"><span>Health</span><span>55%</span></div>
+      </div>
+      <div class="history-card">
+        <span class="hc-icon">🎋</span>
+        <div class="hc-name">Lucky Bamboo</div>
+        <div class="hc-date">Added 10 Jan 2025 · 14 weeks growth</div>
+        <div class="hc-bar-wrap"><div class="hc-bar" style="width:85%"></div></div>
+        <div class="hc-bar-label"><span>Health</span><span>85%</span></div>
+      </div>
+      <div class="history-card" style="border:1.5px dashed rgba(255,255,255,0.2);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:140px;" onclick="document.getElementById('identify').scrollIntoView({behavior:'smooth'})">
+        <span style="font-size:2rem;color:rgba(255,255,255,0.4);">+</span>
+        <div style="font-size:0.9rem;color:rgba(255,255,255,0.4);margin-top:0.5rem;">Add New Plant</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHATBOT -->
+<section class="chatbot-section" id="chat">
+  <div class="section-inner" style="text-align:center;">
+    <div class="section-label">AI Chatbot Support</div>
+    <h2>Ask Flora anything</h2>
+    <p class="section-desc" style="margin:0 auto 2.5rem;">Our built-in plant expert chatbot answers your gardening questions 24/7. Ask about care, diseases, repotting, fertilizers, and more.</p>
+    <div class="chat-wrapper">
+      <div class="chat-header">
+        <div class="chat-avatar">🌿</div>
+        <div>
+          <div class="chat-header-name">Flora — Plant Assistant</div>
+          <div class="chat-header-status"><span class="chat-status-dot"></span>Online · Ready to help</div>
+        </div>
+      </div>
+      <div class="chat-body" id="chatBody">
+        <div class="chat-msg bot">
+          <div class="chat-bubble">👋 Hello! I'm Flora, your AI plant care assistant. Ask me anything about plant identification, care routines, diseases, or gardening tips!</div>
+        </div>
+        <div class="chat-msg user">
+          <div class="chat-bubble">How often should I water my Rose plant?</div>
+        </div>
+        <div class="chat-msg bot">
+          <div class="chat-bubble">🌹 Roses need consistent moisture! Water deeply 2-3 times per week in summer, and once a week in cooler months. Always water at the base to avoid fungal issues. Check soil — if the top 2cm is dry, it's time to water.</div>
+        </div>
+        <div class="chat-msg user">
+          <div class="chat-bubble">My rose leaves are turning yellow</div>
+        </div>
+        <div class="chat-msg bot">
+          <div class="chat-bubble">💛 Yellow rose leaves can indicate overwatering, poor drainage, nutrient deficiency (especially iron or nitrogen), or a fungal issue. Try checking the drainage first, then test your soil. Would you like specific remedies?</div>
+        </div>
+      </div>
+      <div class="quick-replies">
+        <button class="qr-btn" onclick="sendQuick('Best fertilizer for indoor plants?')">Fertilizer tips</button>
+        <button class="qr-btn" onclick="sendQuick('How do I repot a plant?')">Repotting guide</button>
+        <button class="qr-btn" onclick="sendQuick('Why are my plant leaves drooping?')">Drooping leaves</button>
+        <button class="qr-btn" onclick="sendQuick('Best plants for beginners in India')">Beginner plants</button>
+      </div>
+      <div class="chat-input-row">
+        <input class="chat-input" id="chatInput" type="text" placeholder="Ask about any plant..." onkeydown="if(event.key==='Enter')sendChat()" />
+        <button class="chat-send" onclick="sendChat()">→</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LANGUAGE SECTION -->
+<section class="lang-section" id="language">
+  <div class="section-inner">
+    <div class="section-label">Multi-Language Support</div>
+    <h2>Available in your language</h2>
+    <p class="section-desc" style="margin:0 auto 0.5rem;">FloraSense supports 10+ languages making it accessible to users across India and beyond.</p>
+    <div class="lang-grid">
+      <div class="lang-chip active" onclick="selectLang(this)">English</div>
+      <div class="lang-chip" onclick="selectLang(this)">हिंदी (Hindi)</div>
+      <div class="lang-chip" onclick="selectLang(this)">ಕನ್ನಡ (Kannada)</div>
+      <div class="lang-chip" onclick="selectLang(this)">தமிழ் (Tamil)</div>
+      <div class="lang-chip" onclick="selectLang(this)">తెలుగు (Telugu)</div>
+      <div class="lang-chip" onclick="selectLang(this)">മലയാളം (Malayalam)</div>
+      <div class="lang-chip" onclick="selectLang(this)">বাংলা (Bengali)</div>
+      <div class="lang-chip" onclick="selectLang(this)">मराठी (Marathi)</div>
+      <div class="lang-chip" onclick="selectLang(this)">ਪੰਜਾਬੀ (Punjabi)</div>
+      <div class="lang-chip" onclick="selectLang(this)">Español</div>
+      <div class="lang-chip" onclick="selectLang(this)">Français</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Flora<span>Sense</span></div>
+  <div style="font-size:0.85rem;margin-top:0.3rem;">Smart Plant Identification & Care System</div>
+  <div style="font-size:0.8rem;margin-top:0.5rem;opacity:0.5;">AMC Engineering College · Dept. of CSE – AIML · VTU, Belagavi</div>
+  <div style="font-size:0.78rem;margin-top:0.3rem;opacity:0.4;">
+    Team: Chinmaya SD · Chandrashekar S · Abhay Surya P · Chetan Kumar S · Ashwin Ananth<br>
+    Guide: Ms. Veena Wodeyar, Assistant Professor
+  </div>
+  <div class="footer-refs">
+    <span class="footer-ref">📚 PlantNet API</span>
+    <span class="footer-ref">📚 Google Firebase</span>
+    <span class="footer-ref">📚 OpenWeather API</span>
+    <span class="footer-ref">📚 Plant Disease Detection Research</span>
+    <span class="footer-ref">📚 Smart Agriculture Systems</span>
+    <span class="footer-ref">📚 Node.js Web Development</span>
+    <span class="footer-ref">📚 AI Image Recognition</span>
+  </div>
+  <div class="footer-bottom">© 2025 FloraSense · Built with HTML, CSS, JavaScript · Backend: Node.js · Database: Firebase</div>
+</footer>
+
+<script>
+// Plant Identification
+function triggerDemo() {
+  setTimeout(() => {
+    document.getElementById('identifyResult').style.display = 'block';
+    document.getElementById('identifyResult').scrollIntoView({behavior:'smooth',block:'nearest'});
+  }, 500);
+}
+
+function identifyPlant() {
+  const val = document.getElementById('plantInput').value;
+  document.getElementById('identifyResult').style.display = 'block';
+  document.getElementById('identifyResult').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function addToMyPlants() {
+  alert('✅ Aloe Vera added to your plant collection! Set up care reminders in the Care section.');
+}
+
+// Care Plant Selection
+const plantData = {
+  aloe: { icon:'🌵', name:'Aloe Vera', type:'Succulent · Added 3 weeks ago', water:'Low', waterSub:'Every 2-3 weeks', sun:'Bright', sunSub:'Indirect, 4-6 hrs', temp:'13–27°C', soil:'Sandy', tip:'Allow the soil to dry completely between waterings. Overwatering is the most common mistake with succulents.' },
+  tulsi: { icon:'🌿', name:'Tulsi (Holy Basil)', type:'Herb · Added 7 weeks ago', water:'High', waterSub:'Daily in summer', sun:'Full Sun', sunSub:'6-8 hrs direct', temp:'20–35°C', soil:'Loamy', tip:'Water daily in hot weather. Pinch off flower buds to encourage more leaf growth and a bushier plant.' },
+  rose: { icon:'🌹', name:'Red Rose', type:'Flowering Shrub · Added 9 weeks ago', water:'Medium', waterSub:'2-3x per week', sun:'Full Sun', sunSub:'6 hrs direct', temp:'15–26°C', soil:'Rich Loam', tip:'Water at the base, never the leaves. Mulch around the plant to retain moisture and prevent weeds.' },
+  bamboo: { icon:'🎋', name:'Lucky Bamboo', type:'Tropical Plant · Added 14 weeks ago', water:'Medium', waterSub:'Keep in water/weekly', sun:'Indirect', sunSub:'Low to bright', temp:'18–32°C', soil:'Water/Pebbles', tip:'Change the water every 7-10 days if growing in water. Add a small amount of liquid fertilizer monthly.' }
+};
+
+function selectPlant(btn, key) {
+  document.querySelectorAll('.plant-chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  const d = plantData[key];
+  document.getElementById('cpIcon').textContent = d.icon;
+  document.getElementById('cpName').textContent = d.name;
+  document.getElementById('cpType').textContent = d.type;
+  document.getElementById('cmWater').textContent = d.water;
+  document.getElementById('cmWaterSub').textContent = d.waterSub;
+  document.getElementById('cmSun').textContent = d.sun;
+  document.getElementById('cmSunSub').textContent = d.sunSub;
+  document.getElementById('cmTemp').textContent = d.temp;
+  document.getElementById('cmSoil').textContent = d.soil;
+  document.getElementById('cpTip').innerHTML = '💡 <strong>Care Tip:</strong> ' + d.tip;
+}
+
+// Reminders
+function addReminder() {
+  const val = document.getElementById('newReminder').value.trim();
+  if (!val) return;
+  const div = document.createElement('div');
+  div.className = 'reminder-item';
+  div.innerHTML = `<span class="ri-icon">📌</span><div class="ri-text"><div class="ri-name">${val}</div><div class="ri-time">Just added</div></div><span class="ri-status rs-ok">New</span>`;
+  document.getElementById('reminderList').appendChild(div);
+  document.getElementById('newReminder').value = '';
+}
+
+// Weather
+function loadWeather() {
+  const city = document.getElementById('cityInput').value.trim() || 'Bangalore';
+  const weathers = [
+    { city: city+', IN', temp:'28°C', cond:'Partly Cloudy · Humidity 72%', icon:'⛅', tips:[
+      {i:'💧', t:'<strong>Reduce watering today.</strong> High humidity means your plants need less water than usual.'},
+      {i:'☀️', t:'<strong>Good morning for sun plants.</strong> Move your roses and hibiscus outdoors for 4-5 hours.'},
+      {i:'🌡️', t:'<strong>Temperature is ideal</strong> at 28°C for most tropical and subtropical species.'},
+      {i:'🌧️', t:'<strong>Light rain tonight.</strong> Skip evening watering for all outdoor plants.'}
+    ]},
+  ];
+  const w = weathers[0];
+  document.getElementById('wCity').textContent = w.city;
+  document.getElementById('wTemp').textContent = w.temp;
+  document.getElementById('wCond').textContent = w.cond;
+  document.getElementById('wIcon').textContent = w.icon;
+  document.getElementById('weatherTips').innerHTML = w.tips.map(t=>`<div class="wtip"><span class="wtip-icon">${t.i}</span><div class="wtip-text">${t.t}</div></div>`).join('');
+}
+
+// Disease detect
+function runDiseaseDetect() {
+  document.getElementById('diseaseResult').style.display = 'block';
+  document.getElementById('diseaseResult').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+// Language
+function selectLang(el) {
+  document.querySelectorAll('.lang-chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// Chatbot
+const botResponses = {
+  default: ["Great question! 🌿 Generally, most houseplants do well with watering once or twice a week. Always check the soil moisture before watering!", "That's a common concern among plant lovers! 🪴 I recommend checking the drainage and light conditions first.", "I'd suggest looking into the plant's natural habitat for the best care tips. Tropical plants like humidity, desert plants prefer dry conditions!"],
+  fertilizer: "🌱 For indoor plants, use a balanced liquid fertilizer (NPK 10-10-10) once a month during the growing season (spring-summer). Reduce to every 2 months in winter. Avoid over-fertilizing — it burns the roots!",
+  repot: "🪴 To repot: choose a pot 2-3cm larger than current one. Gently remove plant, shake off old soil, trim damaged roots. Add fresh potting mix, place plant in center, fill around edges. Water lightly. Best done in spring!",
+  droop: "😟 Drooping leaves usually mean underwatering, overwatering, or too much sun. Check the soil first — if dry, water deeply. If soggy, let it dry out. Move away from harsh direct sunlight if needed.",
+  beginner: "🌟 Best beginner plants for India: Aloe Vera (very hardy), Tulsi/Basil (useful + easy), Money Plant (grows anywhere), Snake Plant (low maintenance), Marigold (great for outdoors). Start with these!"
+};
+
+function sendQuick(msg) {
+  document.getElementById('chatInput').value = msg;
+  sendChat();
+}
+
+function sendChat() {
+  const input = document.getElementById('chatInput');
+  const msg = input.value.trim();
+  if (!msg) return;
+  const body = document.getElementById('chatBody');
+  
+  const userDiv = document.createElement('div');
+  userDiv.className = 'chat-msg user';
+  userDiv.innerHTML = `<div class="chat-bubble">${msg}</div>`;
+  body.appendChild(userDiv);
+  input.value = '';
+  
+  setTimeout(() => {
+    const botDiv = document.createElement('div');
+    botDiv.className = 'chat-msg bot';
+    let reply = botResponses.default[Math.floor(Math.random()*3)];
+    const lm = msg.toLowerCase();
+    if(lm.includes('fertiliz')) reply = botResponses.fertilizer;
+    else if(lm.includes('repot')) reply = botResponses.repot;
+    else if(lm.includes('droop') || lm.includes('wilting')) reply = botResponses.droop;
+    else if(lm.includes('beginner') || lm.includes('easy')) reply = botResponses.beginner;
+    botDiv.innerHTML = `<div class="chat-bubble">${reply}</div>`;
+    body.appendChild(botDiv);
+    body.scrollTop = body.scrollHeight;
+  }, 800);
+  
+  body.scrollTop = body.scrollHeight;
+}
+</script>
+</body>
+</html>
